@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task 3 - Gemini Planning Agent</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="control-panel">
+        <div class="brand-row">
+          <div class="brand-mark">PA</div>
+          <div>
+            <p class="eyebrow">Task 3</p>
+            <h1>Planning Agent</h1>
+          </div>
+        </div>
+
+        <p class="intro">
+          Give Gemini a goal. The agent creates a plan, executes each step, then combines the results into a final report.
+        </p>
+
+        <form id="plan-form" class="goal-form">
+          <label for="goal-input">Goal</label>
+          <textarea id="goal-input" rows="6" placeholder="Plan a final project idea using RAG and agents"></textarea>
+          <button id="run-button" type="submit">Generate plan</button>
+        </form>
+
+        <div class="status-card">
+          <span class="status-dot" id="status-dot"></span>
+          <div>
+            <p>Gemini status</p>
+            <strong id="status-text">Checking</strong>
+          </div>
+        </div>
+
+        <div class="examples">
+          <p class="eyebrow">Examples</p>
+          <button type="button" class="example-button">Plan a 3-day study schedule for RAG and agents</button>
+          <button type="button" class="example-button">Create a demo plan for an AI reminder agent</button>
+          <button type="button" class="example-button">Prepare a final project idea for an ITI GenAI course</button>
+        </div>
+      </section>
+
+      <section class="result-panel">
+        <header class="result-header">
+          <div>
+            <p class="eyebrow">Agent output</p>
+            <h2>Plan, execution, report</h2>
+          </div>
+        </header>
+
+        <div class="feedback" id="feedback" hidden></div>
+
+        <div class="results" id="results" hidden>
+          <section class="result-block">
+            <p class="block-label">Strategy</p>
+            <p id="strategy-text"></p>
+          </section>
+
+          <section class="result-block">
+            <p class="block-label">Plan steps</p>
+            <ol id="steps-list"></ol>
+          </section>
+
+          <section class="result-block">
+            <p class="block-label">Execution results</p>
+            <div id="execution-list"></div>
+          </section>
+
+          <section class="result-block final-report">
+            <p class="block-label">Final report</p>
+            <div id="final-report"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
+
